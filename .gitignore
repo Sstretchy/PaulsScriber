@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.env
+.tmp/
+models/
+vendor/
+logs/
+.pm2/
+.venv-faster-whisper/

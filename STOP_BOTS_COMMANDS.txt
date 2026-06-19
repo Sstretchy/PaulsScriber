@@ -1,0 +1,27 @@
+Команды PowerShell для отключения ботов
+
+1. Остановить оба бота сейчас:
+$env:PM2_HOME='.pm2'; .\node_modules\.bin\pm2.cmd stop cock-size-bot
+$env:PM2_HOME='.pm2'; .\node_modules\.bin\pm2.cmd stop telegram-whisper-local-bot
+$env:PM2_HOME='.pm2'; .\node_modules\.bin\pm2.cmd save
+
+$env:PM2_HOME='.pm2'; .\node_modules\.bin\pm2.cmd start cock-size-bot
+$env:PM2_HOME='.pm2'; .\node_modules\.bin\pm2.cmd start telegram-whisper-local-bot
+$env:PM2_HOME='.pm2'; .\node_modules\.bin\pm2.cmd save
+
+2. Остановить только "второго" бота:
+$env:PM2_HOME='.pm2'; .\node_modules\.bin\pm2.cmd stop telegram-whisper-local-bot
+$env:PM2_HOME='.pm2'; .\node_modules\.bin\pm2.cmd save
+
+3. Остановить только cock-size-bot:
+$env:PM2_HOME='.pm2'; .\node_modules\.bin\pm2.cmd stop cock-size-bot
+$env:PM2_HOME='.pm2'; .\node_modules\.bin\pm2.cmd save
+
+4. Если надо, чтобы после входа в Windows автозапуск тоже убрался:
+npm run startup:remove
+
+powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\stop-all-bots.ps1
+
+убрать Disable-ScheduledTask -TaskName 'TelegramWhisperLocalBot'
+
+Enable-ScheduledTask -TaskName 'TelegramWhisperLocalBot'
